@@ -1,3 +1,7 @@
+// Granite & Ice — curling club championship entrypoint (Node 22, stdlib only).
+// Hands the static game/ build and its screenshots to the grader and writes
+// the dossier the judges read. The game itself lives in game/src/main.js:
+// 4 ends, 8 stones a side, AI skip, sweep physics and hammer rules.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,6 +27,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+console.log('Granite & Ice: handing in game/ and screenshots/');
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
